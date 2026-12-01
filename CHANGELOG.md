@@ -1,5 +1,11 @@
 # panel-frame-ui
 
+## 0.2.7
+
+### Patch Changes
+
+- 4d53c72: Keep product switcher accessible names aligned with their visible labels.
+
 ## 0.2.6
 
 ### Patch Changes

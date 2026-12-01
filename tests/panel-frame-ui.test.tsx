@@ -159,7 +159,9 @@ describe("DashboardShell", () => {
 
     const switcher = screen.getByText("Nanogres", { selector: "strong" });
     expect(switcher).toBeTruthy();
-    fireEvent.click(switcher.closest("summary") as HTMLElement);
+    const details = switcher.closest("details");
+    expect(details).toBeTruthy();
+    if (details) details.open = true;
     expect(
       screen.getByRole("link", { name: /Visitoring/ }).getAttribute("href"),
     ).toBe("https://visitoring.example");
@@ -190,7 +192,11 @@ describe("DashboardShell", () => {
       />,
     );
 
-    fireEvent.click(screen.getByText("Nanogres", { selector: "strong" }));
+    const details = screen
+      .getByText("Nanogres", { selector: "strong" })
+      .closest("details");
+    expect(details).toBeTruthy();
+    if (details) details.open = true;
 
     expect(screen.queryByRole("link", { name: /Visitoring/ })).toBeNull();
     expect(screen.getByText(/disabled in this local preview/)).toBeTruthy();

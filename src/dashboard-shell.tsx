@@ -12,6 +12,7 @@ import { Tooltip } from "./tooltip.js";
 
 export type DashboardShellProps = {
   brand: ReactNode;
+  productSwitcher?: ReactNode;
   navigation: ReactNode;
   sidebarContext?: ReactNode;
   sidebarFooter?: ReactNode;
@@ -21,10 +22,11 @@ export type DashboardShellProps = {
 };
 
 const focusableSelector =
-  'a[href], button:not(:disabled), input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+  'a[href], summary, button:not(:disabled), input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 export function DashboardShell({
   brand,
+  productSwitcher,
   navigation,
   sidebarContext,
   sidebarFooter,
@@ -180,6 +182,15 @@ export function DashboardShell({
             </button>
           </Tooltip>
         </div>
+        {productSwitcher ? (
+          <div
+            aria-hidden={sidebarContentsCollapsed ? true : undefined}
+            className="pf-sidebar-product-switcher"
+            inert={sidebarContentsCollapsed}
+          >
+            {productSwitcher}
+          </div>
+        ) : null}
         {sidebarContext ? (
           <div
             aria-hidden={sidebarContentsCollapsed ? true : undefined}

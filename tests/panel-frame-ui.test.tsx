@@ -5,6 +5,7 @@ import {
   AuthCard,
   AuthShell,
   DashboardShell,
+  ProductSwitcher,
   ThemeSelect,
   Tooltip,
 } from "../src/index.js";
@@ -127,6 +128,72 @@ describe("DashboardShell", () => {
         .getAttribute("aria-expanded"),
     ).toBe("false");
     expect(document.body.style.overflow).toBe("");
+  });
+
+  it("renders the suite product switcher in the shared sidebar slot", () => {
+    render(
+      <DashboardShell
+        brand={<span className="pf-brand">Suite</span>}
+        navigation={<nav aria-label="Product">Overview</nav>}
+        productSwitcher={
+          <ProductSwitcher
+            currentProductId="nanogres"
+            products={[
+              {
+                id: "nanogres",
+                name: "Nanogres",
+                href: "https://nanogres.example",
+              },
+              {
+                id: "visitoring",
+                name: "Visitoring",
+                href: "https://visitoring.example",
+              },
+            ]}
+          />
+        }
+      >
+        <h1>Overview</h1>
+      </DashboardShell>,
+    );
+
+    const switcher = screen.getByText("Nanogres", { selector: "strong" });
+    expect(switcher).toBeTruthy();
+    fireEvent.click(switcher.closest("summary") as HTMLElement);
+    expect(
+      screen.getByRole("link", { name: /Visitoring/ }).getAttribute("href"),
+    ).toBe("https://visitoring.example");
+    expect(
+      screen
+        .getByRole("link", { name: /Nanogres/ })
+        .getAttribute("aria-current"),
+    ).toBe("page");
+  });
+
+  it("keeps product destinations inert in a synthetic preview", () => {
+    render(
+      <ProductSwitcher
+        currentProductId="nanogres"
+        disabled
+        products={[
+          {
+            id: "nanogres",
+            name: "Nanogres",
+            href: "https://nanogres.example",
+          },
+          {
+            id: "visitoring",
+            name: "Visitoring",
+            href: "https://visitoring.example",
+          },
+        ]}
+      />,
+    );
+
+    fireEvent.click(screen.getByText("Nanogres", { selector: "strong" }));
+
+    expect(screen.queryByRole("link", { name: /Visitoring/ })).toBeNull();
+    expect(screen.getByText(/disabled in this local preview/)).toBeTruthy();
   });
 });
 

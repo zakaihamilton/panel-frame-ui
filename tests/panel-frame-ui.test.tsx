@@ -131,6 +131,7 @@ describe("DashboardShell", () => {
   });
 
   it("renders the suite product switcher in the shared sidebar slot", () => {
+    mockMatchMedia(false);
     render(
       <DashboardShell
         brand={<span className="pf-brand">Suite</span>}

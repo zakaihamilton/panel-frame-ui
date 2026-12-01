@@ -28,7 +28,12 @@
   }
 
   .pf-dashboard-shell[data-sidebar-visible="false"]
-    :where(.pf-sidebar-context, .pf-sidebar-navigation, .pf-sidebar-footer) {
+    :where(
+      .pf-sidebar-product-switcher,
+      .pf-sidebar-context,
+      .pf-sidebar-navigation,
+      .pf-sidebar-footer
+    ) {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;

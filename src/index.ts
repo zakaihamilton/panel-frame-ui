@@ -9,6 +9,11 @@ export {
 } from "./dialog.js";
 export { DashboardShell, type DashboardShellProps } from "./dashboard-shell.js";
 export {
+  ProductSwitcher,
+  type ProductSwitcherProps,
+  type SuiteProduct,
+} from "./product-switcher.js";
+export {
   ContextSwitcher,
   type ContextSwitcherOption,
   type ContextSwitcherProps,

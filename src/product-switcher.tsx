@@ -29,13 +29,7 @@ export function ProductSwitcher({
       data-current-product={currentProductId}
     >
       <details className="pf-product-switcher-details">
-        <summary
-          aria-label={
-            currentProduct
-              ? `Products. Current product: ${currentProduct.name}`
-              : "Choose a product"
-          }
-        >
+        <summary>
           <span className="pf-product-switcher-caption">Products</span>
           <strong className="pf-product-switcher-current">
             {currentProduct?.name ?? "Choose a product"}

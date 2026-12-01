@@ -34,7 +34,7 @@ function getDependency(packageJson) {
     if (typeof spec === "string") return { section, spec };
   }
   throw new Error(
-    packageName + " must be a direct dependency in this project.",
+    `${packageName} must be a direct dependency in this project.`,
   );
 }
 
@@ -58,7 +58,7 @@ function readState(directory) {
 function writeState(directory, entry) {
   const path = statePath(directory);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(entry, null, 2) + "\n");
+  writeFileSync(path, `${JSON.stringify(entry, null, 2)}\n`);
 }
 
 function readHeadDependency(directory) {
@@ -74,7 +74,7 @@ function readHeadDependency(directory) {
 function writeManifest(directory, packageJson) {
   writeFileSync(
     resolve(directory, "package.json"),
-    JSON.stringify(packageJson, null, 2) + "\n",
+    `${JSON.stringify(packageJson, null, 2)}\n`,
   );
 }
 
@@ -82,7 +82,7 @@ function localSpecFor(projectDirectory) {
   const path = relative(projectDirectory, libraryDirectory)
     .split(sep)
     .join("/");
-  return "file:" + path;
+  return `file:${path}`;
 }
 
 function hasLocalWorkspaceOverride(directory) {
@@ -107,7 +107,7 @@ function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, stdio: "inherit" });
   if (result.error) throw result.error;
   if (result.status !== 0) {
-    throw new Error(command + " " + args.join(" ") + " failed in " + cwd);
+    throw new Error(`${command} ${args.join(" ")} failed in ${cwd}`);
   }
 }
 
@@ -139,7 +139,7 @@ function switchToLocal(directory, packageJson, entry, localSpec) {
   if (entry.spec !== localSpec) {
     if (!versionSpec.test(entry.spec)) {
       throw new Error(
-        "Cannot save the published npm version from specifier " + entry.spec,
+        `Cannot save the published npm version from specifier ${entry.spec}`,
       );
     }
     writeState(directory, entry);
@@ -158,7 +158,7 @@ function switchToLocal(directory, packageJson, entry, localSpec) {
   const compiler = resolve(libraryDirectory, "node_modules/typescript/bin/tsc");
   run(process.execPath, [compiler, "-p", "tsconfig.json"], libraryDirectory);
   install(directory);
-  console.log("Using local " + packageName + " from " + libraryDirectory + ".");
+  console.log(`Using local ${packageName} from ${libraryDirectory}.`);
 }
 
 function switchToRemote(directory, packageJson, entry, localSpec) {
@@ -174,7 +174,7 @@ function switchToRemote(directory, packageJson, entry, localSpec) {
 
   if (entry.spec.startsWith("file:") && entry.spec !== localSpec) {
     throw new Error(
-      "The project links " + packageName + " from another path: " + entry.spec,
+      `The project links ${packageName} from another path: ${entry.spec}`,
     );
   }
 
@@ -195,12 +195,12 @@ function switchToRemote(directory, packageJson, entry, localSpec) {
   if (needsInstall) install(directory);
   const path = statePath(directory);
   if (existsSync(path)) rmSync(path);
-  console.log("Using the published npm package for " + packageName + ".");
+  console.log(`Using the published npm package for ${packageName}.`);
 }
 
 function readStaged(directory, path) {
   try {
-    return execFileSync("git", ["show", ":" + path], {
+    return execFileSync("git", ["show", `:${path}`], {
       cwd: directory,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
@@ -230,11 +230,11 @@ function guardCommit() {
     try {
       const entry = getDependency(JSON.parse(source));
       if (isLocalSpec(entry.spec) || !versionSpec.test(entry.spec)) {
-        problems.push(label + " package.json uses " + entry.spec);
+        problems.push(`${label} package.json uses ${entry.spec}`);
       }
     } catch (error) {
       problems.push(
-        label + " package.json could not be checked: " + error.message,
+        `${label} package.json could not be checked: ${error.message}`,
       );
     }
   }
@@ -249,10 +249,10 @@ function guardCommit() {
         /^[ \t]+panel-frame-ui[ \t]*:[ \t]*(?:file|link):/m.test(text),
       )
     ) {
-      problems.push(path + " contains a local package override");
+      problems.push(`${path} contains a local package override`);
     }
     if (path === "pnpm-lock.yaml" && versions.some(lockHasLocalPackage)) {
-      problems.push(path + " resolves " + packageName + " from a local path");
+      problems.push(`${path} resolves ${packageName} from a local path`);
     }
   }
 
@@ -261,10 +261,8 @@ function guardCommit() {
   }
 
   if (problems.length === 0) return 0;
-  console.error(
-    "Commit blocked: switch " + packageName + " to remote mode first.",
-  );
-  for (const problem of problems) console.error("  - " + problem);
+  console.error(`Commit blocked: switch ${packageName} to remote mode first.`);
+  for (const problem of problems) console.error(`  - ${problem}`);
   console.error("Run: pnpm run link panel-frame-ui remote");
   console.error(
     "If dependency files were staged, stage their restored remote versions and retry.",
@@ -308,9 +306,7 @@ function main() {
 
     const libraryPackage = readPackage(libraryDirectory);
     if (libraryPackage.name !== packageName) {
-      throw new Error(
-        "The adjacent library checkout is not " + packageName + ".",
-      );
+      throw new Error(`The adjacent library checkout is not ${packageName}.`);
     }
     if (mode === "local") {
       switchToLocal(directory, packageJson, entry, localSpec);

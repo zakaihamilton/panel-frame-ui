@@ -1,5 +1,11 @@
 # panel-frame-ui
 
+## 0.2.6
+
+### Patch Changes
+
+- b71de4b: Add a shared product switcher and suite interface tokens, with an optional product navigation slot in the dashboard shell.
+
 ## 0.2.5
 
 ### Patch Changes

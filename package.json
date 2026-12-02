@@ -81,5 +81,10 @@
     "entry": [
       "scripts/link-local.mjs"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "ws": ">=8.23.0"
+    }
   }
 }

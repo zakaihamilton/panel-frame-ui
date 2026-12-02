@@ -79,7 +79,6 @@
   },
   "knip": {
     "entry": [
-      "src/index.ts",
       "scripts/link-local.mjs"
     ]
   }

@@ -3,3 +3,4 @@ packages:
 
 overrides:
   minimatch@^10.2.2: ^11.0.1
+  ws: ">=8.23.0"
